@@ -19,4 +19,4 @@ Reuben Layton, Java, Fall 2026
 11/30/2026
 
 - Finished Driver.java!
-- Next I would like to work on Task.java
+- Next I would like to work on Task.java.
