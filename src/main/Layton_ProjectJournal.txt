@@ -15,3 +15,8 @@ Reuben Layton, Java, Fall 2026
 11/26/2026
 - Made the displayTasks(), markTaskComplete(), and removeTask() methods functional (in Driver.java).
 - Next I would like to finish the rest of my option methods to become functional.
+
+11/30/2026
+
+- Finished Driver.java!
+- Next I would like to work on Task.java

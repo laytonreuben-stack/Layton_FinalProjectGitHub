@@ -74,12 +74,12 @@ public class Driver {
     private void displayTasks() {
         System.out.println("\nAll Tasks");
 
-        if (tasks.isEmpty) {
+        if (tasks.isEmpty()) {
             System.out.println("No tasks have been added");
             return;
         }
 
-        for (int i = 0; i < task.size(); i++) {
+        for (int i = 0; i < tasks.size(); i++) {
             System.out.println((i + 1) + ". " + tasks.get(i));
         }
     }
@@ -87,7 +87,7 @@ public class Driver {
     private void markTaskComplete() {
         displayTasks();
 
-        if (tasks.isEmpty) {
+        if (tasks.isEmpty()) {
             return;
         }
 
@@ -123,26 +123,84 @@ public class Driver {
     }
 
     private void showUpcomingTasks() {
+        ArrayList<Task> upcoming = new ArrayList<>();
 
+        for (Task task : tasks) {
+            if (!task.isComplete()) {
+                upcoming.add(task);
+            }
+        }
+
+        upcoming.sort(Comparator.comparing(Task::getDueDate));
+
+        System.out.println("\nUpcoming Incomplete Tasks");
+
+        if (upcoming.isEmpty()) {
+            System.out.println("No upcoming incomplete tasks!");
+            return;
+        }
+
+        for (Task task : upcoming) {
+            System.out.println(task);
+        }
     }
 
     private boolean isValidTaskNumber(int number) {
-
+        return number >= 1 && number <= tasks.size();
     }
 
     private String readRequiredText(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String answer = scanner.nextLine().trim();
 
+            if (!answer.isEmpty()) {
+                return answer;
+            }
+
+            System.out.println("This field can't be blank!");
+        }
     }
 
     private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
 
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException exception) {
+                System.out.println("Please enter a whole number!");
+            }
+        }
     }
 
     private double readNonNegativeDouble(String prompt) {
+        while (true) {
+            System.out.print(prompt);
 
+            try {
+                double number = Double.parseDouble(scanner.nextLine().trim());
+
+                if (Double.isFinite(number) && number >= 0) {
+                    return number;
+                }
+            } catch (NumberFormatException ignored) {
+
+            }
+
+            System.out.println("Enter a valid number 0 or greater!");
+        }
     }
 
     private LocalDate readDate(String prompt) {
+        while (true) {
+            System.out.print(prompt);
 
+            try {
+                return LocalDate.parse(scanner.nextLine().trim());
+            } catch (DateTimeParseException exception) {
+                System.out.println("Enter a valid date: YYYY-MM-DD");
+            }
+        }
     }
 }
