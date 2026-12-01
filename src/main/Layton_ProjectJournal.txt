@@ -20,3 +20,8 @@ Reuben Layton, Java, Fall 2026
 
 - Finished Driver.java!
 - Next I would like to work on Task.java.
+
+12/01/2026
+
+- Finished Task.java and about halfway finished TaskFileManager.java
+- Next is the peer review so I hope I can get some good feedback to use!
