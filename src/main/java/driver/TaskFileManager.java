@@ -15,7 +15,6 @@ public class TaskFileManager {
 
     public ArrayList<Task> loadTasks() {
         ArrayList<Task> tasks = new ArrayList<>();
-        // Still in progress!
         if (!Files.exists(filePath)) {
             return tasks;
         }
@@ -43,6 +42,14 @@ public class TaskFileManager {
 
     public void saveTasks(ArrayList<Task> tasks) {
         ArrayList<String> lines = new ArrayList<>();
-        // Still in progress! To Do: for loop and try/catch
+        for (Task task : tasks) {
+            lines.add(task.toFileString());
+        }
+
+        try {
+            Files.write(filePath, lines);
+        } catch (IOException exception) {
+            System.out.println("Unable to save tasks: " + exception.getMessage());
+        }
     }
 }

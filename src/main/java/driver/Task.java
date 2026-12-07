@@ -85,11 +85,11 @@ public class Task {
         String dueStatus;
 
         if (days < 0) {
-            dueStatus = "Overdue by " + Math.abs(days) + " days(s)";
+            dueStatus = "Overdue by " + Math.abs(days) + " day(s)";
         } else if (days == 0) {
             dueStatus = "Due today";
         } else {
-            dueStatus = "Due in " + days + " days(s)";
+            dueStatus = "Due in " + days + " day(s)";
         }
 
         return courseName + " | " + title + " | " + description + " | " + dueStatus + " | " + estimatedHours + " hour(s)" + " | " + (isComplete ? "Complete" : "Incomplete");
