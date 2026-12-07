@@ -25,3 +25,7 @@ Reuben Layton, Java, Fall 2026
 
 - Finished Task.java and about halfway finished TaskFileManager.java
 - Next is the peer review so I hope I can get some good feedback to use!
+
+12/07/2026
+
+- Fixed my Driver.java by adding a new file named TaskManager.java to use all functions that were previously used in Driver.java, finished TaskFileManager.java, and added some more minor fixes.

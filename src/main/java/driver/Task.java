@@ -1,3 +1,15 @@
+/*
+* Reuben Layton
+* CIS171
+* Date: Monday Dec. 7th
+* OS: MacOS
+* IDE: IntelliJ IDEA
+* Program Description:
+* Academic Honesty: I attest that this is my original work.
+* I have not used unauthorized source code, either modified or unmodified
+* Resources Used: W3Schools, ZyBooks, GeeksforGeeks.
+ */
+
 package driver;
 
 import java.time.LocalDate;
